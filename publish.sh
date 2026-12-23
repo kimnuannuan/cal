@@ -3,17 +3,17 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-python3 scripts/make_ics.py --name 本人 --month 2026-12 --short \
+python3 scripts/make_ics.py --name 本人 --month 2027-01 --short \
         --out shift.ics specs/shift.txt
-python3 scripts/make_night_ics.py --name 本人 --label 二唤 --month 2026-12 \
+python3 scripts/make_night_ics.py --name 本人 --label 二唤 --month 2027-01 \
         --out ercall.ics specs/ercall.txt
 
 # 日历显示名（订阅后日历列表里看到的名字）
 python3 - <<'PY'
 import pathlib
 fix = {
-    'shift.ics':  ('X-WR-CALNAME:2026-12 排班 本人', 'X-WR-CALNAME:排班 2026-12'),
-    'ercall.ics': ('X-WR-CALNAME:2026-12 二唤 本人', 'X-WR-CALNAME:二唤 2026-12'),
+    'shift.ics':  ('X-WR-CALNAME:2027-01 排班 本人', 'X-WR-CALNAME:排班 2027-01'),
+    'ercall.ics': ('X-WR-CALNAME:2027-01 二唤 本人', 'X-WR-CALNAME:二唤 2027-01'),
 }
 for f, (old, new) in fix.items():
     p = pathlib.Path(f)
