@@ -12,7 +12,7 @@ python3 scripts/make_night_ics.py --name 本人 --label 二唤 --month 2027-01 \
 python3 - <<'PY'
 import pathlib
 fix = {
-    'shift.ics':  ('X-WR-CALNAME:2027-01 排班 本人', 'X-WR-CALNAME:排班 2027-01'),
+    'shift.ics':  ('X-WR-CALNAME:2027-01 排班 本人', 'X-WR-CALNAME:排班 2026-12~2027-01'),
     'ercall.ics': ('X-WR-CALNAME:2027-01 二唤 本人', 'X-WR-CALNAME:二唤 2027-01'),
 }
 for f, (old, new) in fix.items():
